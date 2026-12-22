@@ -35,8 +35,11 @@ try {
 }
 
 document.querySelector("#open-invitation").addEventListener("click", () => {
+  const cover = document.querySelector("#intro-gate");
   body.classList.add("opened");
-  document.querySelector("#intro-gate").setAttribute("aria-hidden", "true");
+  cover.classList.add("is-open");
+  cover.setAttribute("aria-hidden", "true");
+  window.setTimeout(() => cover.remove(), 1050);
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
@@ -95,12 +98,12 @@ updateCountdown();
 window.setInterval(updateCountdown, 60000);
 
 const gallerySlides = [
-  { label: "The proposal", position: "center 82%", filter: "saturate(.95)" },
-  { label: "Our first trip", position: "left 72%", filter: "sepia(.12) saturate(.9)" },
-  { label: "Engagement day", position: "right 78%", filter: "saturate(1.18)" },
-  { label: "Golden hour", position: "center 53%", filter: "sepia(.16) saturate(1.08)" },
-  { label: "Home", position: "center 92%", filter: "saturate(.82)" },
-  { label: "Forever begins", position: "center 68%", filter: "sepia(.08) saturate(1.2)" },
+  { label: "The proposal", image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1500&q=85", position: "center 55%", filter: "saturate(.92)" },
+  { label: "A day to remember", image: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1500&q=85", position: "center 52%", filter: "sepia(.08) saturate(.95)" },
+  { label: "The celebration", image: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1500&q=85", position: "center 48%", filter: "saturate(1.05)" },
+  { label: "Golden hour", image: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1500&q=85", position: "center 54%", filter: "sepia(.08) saturate(1.04)" },
+  { label: "A little forever", image: "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1500&q=85", position: "center 55%", filter: "saturate(.9)" },
+  { label: "Together, always", image: "https://images.unsplash.com/photo-1519225421980-888cb2b3b4a4?auto=format&fit=crop&w=1500&q=85", position: "center 52%", filter: "sepia(.05) saturate(1.08)" },
 ];
 let galleryIndex = 0;
 const galleryImage = document.querySelector("#gallery-image");
@@ -110,6 +113,7 @@ const dots = document.querySelector("#gallery-dots");
 function showGallerySlide(index) {
   galleryIndex = (index + gallerySlides.length) % gallerySlides.length;
   const slide = gallerySlides[galleryIndex];
+  galleryImage.style.backgroundImage = `linear-gradient(#40251808,#40251808), url("${slide.image}")`;
   galleryImage.style.backgroundPosition = slide.position;
   galleryImage.style.filter = slide.filter;
   galleryImage.setAttribute("aria-label", slide.label);
