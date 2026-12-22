@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#51251e" />
+    <meta name="description" content="A sacred, story-led wedding invitation for Raghav and Siya." />
+    <title>Raghav &amp; Siya — Wedding Invitation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-theme="temple">
+    <section class="intro-gate" id="intro-gate" aria-label="Sealed wedding invitation">
+      <button class="open-invitation" id="open-invitation" aria-label="Open the wedding invitation">
+        <span class="intro-blessing">॥ श्री गणेशाय नमः ॥</span>
+        <span class="intro-kicker">WEDDING INVITATION</span>
+        <span class="intro-names"><span id="intro-groom">Raghav</span><i>&amp;</i><span id="intro-bride">Siya</span></span>
+        <span class="scroll-roll" aria-hidden="true">
+          <span class="scroll-knob left"></span><span class="scroll-paper"></span><span class="scroll-seal"><span>ॐ</span></span><span class="scroll-knob right"></span>
+        </span>
+        <span class="intro-date">Sunday, 12 December 2027 <b>·</b> Jaipur</span>
+        <span class="intro-hint">TAP ANYWHERE TO UNROLL <span>↓</span></span>
+      </button>
+    </section>
+
+    <main class="invitation-page" id="invitation-page">
+      <header class="invite-toolbar" aria-label="Invitation controls">
+        <div class="toolbar-left">
+          <button class="toolbar-pill theme-trigger" id="theme-trigger" aria-expanded="false"><span class="menu-mark">☰</span> Themes</button>
+        </div>
+        <div class="toolbar-actions">
+          <button class="toolbar-pill name-pill" id="name-open"><span aria-hidden="true">✎</span> Your names</button>
+          <button class="toolbar-pill use-pill" id="template-open">Use this template</button>
+        </div>
+      </header>
+      <nav class="theme-menu" id="theme-menu" aria-label="Invitation themes" hidden>
+        <p>Choose a palette</p>
+        <button data-theme-choice="temple"><span class="theme-swatch temple-swatch"></span>Temple gold</button>
+        <button data-theme-choice="marigold"><span class="theme-swatch marigold-swatch"></span>Marigold</button>
+        <button data-theme-choice="ivory"><span class="theme-swatch ivory-swatch"></span>Ivory &amp; rose</button>
+      </nav>
+
+      <section class="hero" id="welcome">
+        <div class="hero-art" role="img" aria-label="Sandstone temple at sunrise framed by marigold garlands and brass bells"></div>
+        <div class="hero-copy">
+          <p class="hero-blessing">॥ श्री गणेशाय नमः ॥</p>
+          <p class="hero-kicker">WITH THE BLESSINGS OF OUR FAMILIES</p>
+          <h1><span id="groom-name">Raghav</span><i>weds</i><span id="bride-name">Siya</span></h1>
+          <p class="hero-date">Sunday, 12 December 2027 <b>·</b> Jaipur</p>
+        </div>
+        <a class="scroll-cue" href="#invitation-letter">SCROLL DOWN <span>⌄</span></a>
+      </section>
+
+      <section class="invitation-letter" id="invitation-letter">
+        <p class="letter-mantra">॥ श्री गणेशाय नमः ॥</p>
+        <div class="ganesha-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="29" /><path d="M32 13c-5 0-9 4-9 9 0 3 2 6 5 7-4 1-7 5-7 9 0 5 4 8 9 8v6m4-39c5 0 9 4 9 9 0 3-2 6-5 7 4 1 7 5 7 9 0 5-4 8-9 8v6M23 48h18M28 19c2-2 6-2 8 0M26 31h4m8 0h-4m-6 7c2 3 6 3 8 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 8v5m-2.5-2.5h5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <p class="mantra-verse">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ,<br />निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
+        <p class="parents-line">Shri. Rajendra Sharma &amp; Smt. Kavita Sharma</p>
+        <p class="invitation-copy">With the blessings of the Almighty, request the pleasure of your company at the wedding of their beloved children</p>
+        <h2><span id="formal-groom">Raghav</span><small>S/o Shri. Rajendra Sharma &amp; Smt. Kavita Sharma</small><i>and</i><span id="formal-bride">Siya</span><small>D/o Shri. Prakash Tiwari &amp; Smt. Meenakshi Tiwari</small></h2>
+        <div class="letter-flourish" aria-hidden="true">✦ ── ❧ ── ✦</div>
+      </section>
+
+      <section class="family-section">
+        <p class="eyebrow">WITH THE BLESSINGS OF</p>
+        <h2>The elders of the Sharma<br />and Tiwari families</h2>
+        <div class="family-grid">
+          <article class="family-card"><span>✧</span><p>Late Shri. Ramesh Chandra Sharma<br />&amp; Smt. Savitri Devi Sharma</p><small>Grandparents of Raghav</small></article>
+          <article class="family-card"><span>✧</span><p>Shri. Jagdish Prasad Tiwari<br />&amp; Late Smt. Shanti Devi Tiwari</p><small>Grandparents of Siya</small></article>
+        </div>
+      </section>
+
+      <section class="countdown-section">
+        <p class="script-label">until we meet</p>
+        <h2>Counting the days</h2>
+        <p class="countdown-intro">to The Wedding</p>
+        <div class="countdown" aria-label="Wedding countdown">
+          <div><strong id="days-left">000</strong><span>days</span></div><i>:</i>
+          <div><strong id="hours-left">00</strong><span>hours</span></div><i>:</i>
+          <div><strong id="minutes-left">00</strong><span>minutes</span></div>
+        </div>
+        <article class="good-to-know">
+          <p class="eyebrow">GOOD TO KNOW</p>
+          <dl><div><dt>WHEN</dt><dd>Sunday, 12 December 2027<br />7:30 pm</dd></div><div><dt>WHERE</dt><dd>Jai Mahal Palace, Jaipur<br /><a href="https://maps.google.com/?q=Jai+Mahal+Palace+Jaipur" target="_blank" rel="noreferrer">VIEW LOCATION ↗</a></dd></div><div><dt>DRESS CODE</dt><dd>Festive yellows &amp; greens<br />Cocktail glam · Traditional formal</dd></div></dl>
+        </article>
+      </section>
+
+      <section class="story-section" id="story">
+        <div class="story-photo" role="img" aria-label="Temple garden in the soft light of dawn"></div>
+        <div class="story-copy"><p class="script-label">the story of</p><h2><span id="story-groom">Raghav</span> &amp; <span id="story-bride">Siya</span></h2><p>We met on a rainy evening in Mumbai, sharing an umbrella and a plate of street chaat. One monsoon became many, one city became several, and somewhere along the way a friendship quietly turned into forever. Seven years later, Raghav proposed at the very same chaat stall, and now we can’t wait to celebrate with the people we love most.</p><div class="story-signature">Always, <span id="story-couple">Raghav &amp; Siya</span></div></div>
+      </section>
+
+      <section class="celebration-section" id="celebration">
+        <p class="script-label">the auspicious days</p><h2>Wedding Celebrations</h2><p class="section-intro">Save the date and celebrate with us</p>
+        <div class="event-list">
+          <article class="event-card"><p class="event-date">Friday, 10 December 2027</p><h3>Mehndi</h3><dl><div><dt>TIME</dt><dd>4:00 pm – 8:00 pm</dd></div><div><dt>VENUE</dt><dd>The Marigold Courtyard<br />Jaipur Civil Lines</dd></div><div><dt>ATTIRE</dt><dd>Festive yellows &amp; greens</dd></div></dl><p class="event-note">An afternoon of henna, music and marigolds.</p><a href="https://maps.google.com/?q=Jaipur+Civil+Lines" target="_blank" rel="noreferrer">VIEW LOCATION <span>→</span></a></article>
+          <article class="event-card"><p class="event-date">Saturday, 11 December 2027</p><h3>Sangeet</h3><dl><div><dt>TIME</dt><dd>7:00 pm – late</dd></div><div><dt>VENUE</dt><dd>Rambagh Lawns<br />Jaipur, Rajasthan</dd></div><div><dt>ATTIRE</dt><dd>Cocktail glam</dd></div></dl><p class="event-note">A night of performances, dancing and celebration.</p><a href="https://maps.google.com/?q=Rambagh+Palace+Jaipur" target="_blank" rel="noreferrer">VIEW LOCATION <span>→</span></a></article>
+          <article class="event-card wedding-event"><p class="event-date">Sunday, 12 December 2027</p><h3>The Wedding</h3><dl><div><dt>TIME</dt><dd>7:30 pm</dd></div><div><dt>VENUE</dt><dd>Jai Mahal Palace<br />Jacob Rd, Civil Lines</dd></div><div><dt>ATTIRE</dt><dd>Traditional formal</dd></div></dl><div class="event-order"><p>ORDER OF EVENTS</p><ol><li><span>7:30 pm</span> Baraat</li><li><span>8:30 pm</span> Varmala</li><li><span>9:30 pm</span> Pheras</li><li><span>11:30 pm</span> Vidaai</li></ol></div><p class="event-note">The ceremony, followed by dinner under the stars.</p><a href="https://maps.google.com/?q=Jai+Mahal+Palace+Jaipur" target="_blank" rel="noreferrer">VIEW LOCATION <span>→</span></a></article>
+          <article class="event-card"><p class="event-date">Monday, 13 December 2027</p><h3>Reception</h3><dl><div><dt>TIME</dt><dd>8:00 pm</dd></div><div><dt>VENUE</dt><dd>Rambagh Palace<br />Bhawani Singh Rd</dd></div><div><dt>ATTIRE</dt><dd>Black tie</dd></div></dl><p class="event-note">Cocktails, dinner and one last celebration together.</p><a href="https://maps.google.com/?q=Rambagh+Palace+Jaipur" target="_blank" rel="noreferrer">VIEW LOCATION <span>→</span></a></article>
+        </div>
+      </section>
+
+      <section class="gallery-section" id="gallery">
+        <p class="script-label">moments we keep</p><h2>Our Gallery</h2>
+        <div class="gallery-frame"><div class="gallery-image" id="gallery-image" role="img" aria-label="The proposal"></div><p id="gallery-caption">The proposal</p><div class="gallery-controls"><button id="gallery-prev" aria-label="Previous photo">←</button><span id="gallery-count">1&nbsp; / &nbsp;6</span><button id="gallery-next" aria-label="Next photo">→</button></div></div>
+        <div class="gallery-dots" id="gallery-dots" aria-label="Choose gallery photo"></div>
+      </section>
+
+      <section class="rsvp-section" id="rsvp">
+        <p class="script-label">kindly reply</p><h2>Will you join us?</h2><p class="rsvp-intro">Kindly let us know if you’ll be joining us by 1 November 2027.</p>
+        <form class="rsvp-form" id="rsvp-form">
+          <label for="rsvp-name">YOUR NAME <b>*</b></label><input id="rsvp-name" required autocomplete="name" />
+          <fieldset><legend>WILL YOU ATTEND? <b>*</b></legend><label class="radio-option"><input type="radio" name="attending" value="yes" required /><span>Joyfully accepts</span><small>I’ll be there</small></label><label class="radio-option"><input type="radio" name="attending" value="maybe" /><span>Might attend</span><small>Not sure yet</small></label><label class="radio-option"><input type="radio" name="attending" value="no" /><span>Regretfully declines</span><small>Can’t make it</small></label></fieldset>
+          <div class="form-row"><div><label for="rsvp-phone">PHONE</label><input id="rsvp-phone" type="tel" autocomplete="tel" /></div><div><label for="rsvp-email">EMAIL</label><input id="rsvp-email" type="email" autocomplete="email" /></div></div>
+          <label for="song-request">ANY SONG REQUESTS FOR THE SANGEET?</label><input id="song-request" />
+          <label for="rsvp-message">MESSAGE FOR THE COUPLE (OPTIONAL)</label><textarea id="rsvp-message" rows="3"></textarea>
+          <button class="rsvp-submit" type="submit">✦ &nbsp; SEND RSVP &nbsp; ✦</button><p class="rsvp-feedback" id="rsvp-feedback" aria-live="polite"></p>
+          <p class="form-note">Preview only — replies are not sent or stored.</p>
+        </form>
+      </section>
+
+      <section class="hashtag-section" id="hashtag">
+        <div class="mini-seal" aria-hidden="true">ॐ</div><p class="eyebrow">OUR WEDDING HASHTAG</p><h2 id="wedding-hashtag">#RaghavWedsSiya</h2><p>Tag every photo you take with us, so we see them all.</p><button id="copy-hashtag" class="copy-button">COPY HASHTAG</button>
+      </section>
+
+      <section class="special-section"><p class="script-label">with love, for all our little joys</p><h2>Pratiksharat</h2><p class="special-translation">(Special Request)</p><div class="special-names"><span>Lucky &amp; Shanu</span><span>Vansh</span><span>Gungun</span><span>Aarohi</span></div></section>
+
+      <section class="thank-you-section"><div class="thank-you-line"><span></span><i>with love and gratitude</i><span></span></div><h2>Thank you</h2><p>We can’t wait to celebrate this day with you.</p><div class="thank-you-names" id="thank-you-names">Raghav and Siya</div><p class="share-label">SHARE THIS INVITATION</p><button class="share-button" id="share-button">↗ &nbsp; Copy invitation link</button><p class="share-feedback" id="share-feedback" aria-live="polite"></p><a class="back-top" href="#welcome">BACK TO THE BEGINNING ↑</a></section>
+      <footer class="invite-footer">Made with love <span>♥</span></footer>
+    </main>
+
+    <dialog class="customize-dialog" id="customize-dialog" aria-labelledby="dialog-title">
+      <form method="dialog" class="dialog-close-row"><button class="dialog-close" aria-label="Close dialog">×</button></form>
+      <p class="eyebrow">MAKE THIS INVITATION YOURS</p><h2 id="dialog-title">A celebration<br />with your names.</h2><p class="dialog-copy">Preview this design with your names. Your changes stay in this browser.</p>
+      <form id="names-form" class="names-form"><label for="input-groom">First name</label><input id="input-groom" maxlength="22" value="Raghav" required /><label for="input-bride">Second name</label><input id="input-bride" maxlength="22" value="Siya" required /><button class="save-button" id="save-names" type="submit">Save names <span>→</span></button></form>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
