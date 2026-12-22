@@ -1,0 +1,155 @@
+const body = document.body;
+const dialog = document.querySelector("#customize-dialog");
+const namesForm = document.querySelector("#names-form");
+const inputGroom = document.querySelector("#input-groom");
+const inputBride = document.querySelector("#input-bride");
+const templateButton = document.querySelector("#template-open");
+const themeTrigger = document.querySelector("#theme-trigger");
+const themeMenu = document.querySelector("#theme-menu");
+
+function setNames(groom, bride, persist = true) {
+  const first = groom.trim() || "Raghav";
+  const second = bride.trim() || "Siya";
+  ["groom-name", "intro-groom", "formal-groom", "story-groom"].forEach((id) => {
+    document.getElementById(id).textContent = first;
+  });
+  ["bride-name", "intro-bride", "formal-bride", "story-bride"].forEach((id) => {
+    document.getElementById(id).textContent = second;
+  });
+  document.querySelector("#story-couple").textContent = `${first} & ${second}`;
+  document.querySelector("#thank-you-names").textContent = `${first} and ${second}`;
+  document.querySelector("#wedding-hashtag").textContent = `#${first.replace(/\s+/g, "")}Weds${second.replace(/\s+/g, "")}`;
+  document.title = `${first} & ${second} — Wedding Invitation`;
+  inputGroom.value = first;
+  inputBride.value = second;
+  if (persist) localStorage.setItem("ram-mandir-invitation-names", JSON.stringify({ groom: first, bride: second }));
+}
+
+try {
+  const savedNames = JSON.parse(localStorage.getItem("ram-mandir-invitation-names") || "null");
+  if (savedNames?.groom && savedNames?.bride) setNames(savedNames.groom, savedNames.bride, false);
+  const savedTheme = localStorage.getItem("ram-mandir-invitation-theme");
+  if (["temple", "marigold", "ivory"].includes(savedTheme)) body.dataset.theme = savedTheme;
+} catch {
+  // The invitation still works when browser storage is unavailable.
+}
+
+document.querySelector("#open-invitation").addEventListener("click", () => {
+  body.classList.add("opened");
+  document.querySelector("#intro-gate").setAttribute("aria-hidden", "true");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+function openCustomize(source) {
+  templateButton.dataset.source = source;
+  document.querySelector("#save-names").innerHTML = source === "template" ? 'Start with this design <span>→</span>' : 'Save names <span>→</span>';
+  dialog.showModal();
+  inputGroom.focus();
+}
+
+document.querySelector("#name-open").addEventListener("click", () => openCustomize("names"));
+templateButton.addEventListener("click", () => openCustomize("template"));
+namesForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  setNames(inputGroom.value, inputBride.value);
+  if (templateButton.dataset.source === "template") {
+    templateButton.textContent = "Template selected ✓";
+    templateButton.classList.add("template-ready");
+  }
+  dialog.close();
+});
+dialog.addEventListener("click", (event) => {
+  if (event.target === dialog) dialog.close();
+});
+
+themeTrigger.addEventListener("click", () => {
+  themeMenu.hidden = !themeMenu.hidden;
+  themeTrigger.setAttribute("aria-expanded", String(!themeMenu.hidden));
+});
+themeMenu.querySelectorAll("[data-theme-choice]").forEach((button) => {
+  button.addEventListener("click", () => {
+    body.dataset.theme = button.dataset.themeChoice;
+    localStorage.setItem("ram-mandir-invitation-theme", button.dataset.themeChoice);
+    themeMenu.hidden = true;
+    themeTrigger.setAttribute("aria-expanded", "false");
+  });
+});
+document.addEventListener("click", (event) => {
+  if (!themeMenu.hidden && !themeMenu.contains(event.target) && !themeTrigger.contains(event.target)) {
+    themeMenu.hidden = true;
+    themeTrigger.setAttribute("aria-expanded", "false");
+  }
+});
+
+function updateCountdown() {
+  const weddingDate = new Date("2027-12-12T19:30:00+05:30");
+  const delta = Math.max(0, weddingDate.getTime() - Date.now());
+  const days = Math.floor(delta / 86400000);
+  const hours = Math.floor((delta % 86400000) / 3600000);
+  const minutes = Math.floor((delta % 3600000) / 60000);
+  document.querySelector("#days-left").textContent = String(days).padStart(3, "0");
+  document.querySelector("#hours-left").textContent = String(hours).padStart(2, "0");
+  document.querySelector("#minutes-left").textContent = String(minutes).padStart(2, "0");
+}
+updateCountdown();
+window.setInterval(updateCountdown, 60000);
+
+const gallerySlides = [
+  { label: "The proposal", position: "center 82%", filter: "saturate(.95)" },
+  { label: "Our first trip", position: "left 72%", filter: "sepia(.12) saturate(.9)" },
+  { label: "Engagement day", position: "right 78%", filter: "saturate(1.18)" },
+  { label: "Golden hour", position: "center 53%", filter: "sepia(.16) saturate(1.08)" },
+  { label: "Home", position: "center 92%", filter: "saturate(.82)" },
+  { label: "Forever begins", position: "center 68%", filter: "sepia(.08) saturate(1.2)" },
+];
+let galleryIndex = 0;
+const galleryImage = document.querySelector("#gallery-image");
+const galleryCaption = document.querySelector("#gallery-caption");
+const galleryCount = document.querySelector("#gallery-count");
+const dots = document.querySelector("#gallery-dots");
+function showGallerySlide(index) {
+  galleryIndex = (index + gallerySlides.length) % gallerySlides.length;
+  const slide = gallerySlides[galleryIndex];
+  galleryImage.style.backgroundPosition = slide.position;
+  galleryImage.style.filter = slide.filter;
+  galleryImage.setAttribute("aria-label", slide.label);
+  galleryCaption.textContent = slide.label;
+  galleryCount.innerHTML = `${galleryIndex + 1}&nbsp; / &nbsp;${gallerySlides.length}`;
+  dots.querySelectorAll("button").forEach((button, dotIndex) => {
+    button.setAttribute("aria-current", String(dotIndex === galleryIndex));
+  });
+}
+gallerySlides.forEach((slide, index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.setAttribute("aria-label", `Show ${slide.label}`);
+  button.setAttribute("aria-current", String(index === 0));
+  button.addEventListener("click", () => showGallerySlide(index));
+  dots.append(button);
+});
+document.querySelector("#gallery-prev").addEventListener("click", () => showGallerySlide(galleryIndex - 1));
+document.querySelector("#gallery-next").addEventListener("click", () => showGallerySlide(galleryIndex + 1));
+
+document.querySelector("#rsvp-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const guest = document.querySelector("#rsvp-name").value.trim();
+  document.querySelector("#rsvp-feedback").textContent = `Thank you${guest ? `, ${guest}` : ""} — your RSVP preview is ready.`;
+});
+
+async function copyText(value, feedback) {
+  try {
+    await navigator.clipboard.writeText(value);
+    feedback.textContent = feedback.tagName === "BUTTON" ? "COPIED!" : "Copied to clipboard";
+  } catch {
+    feedback.textContent = value;
+  }
+  if (feedback.tagName === "BUTTON") {
+    window.setTimeout(() => { feedback.textContent = "COPY HASHTAG"; }, 1600);
+  }
+}
+document.querySelector("#copy-hashtag").addEventListener("click", () => {
+  copyText(document.querySelector("#wedding-hashtag").textContent, document.querySelector("#copy-hashtag"));
+});
+document.querySelector("#share-button").addEventListener("click", () => {
+  copyText(window.location.href, document.querySelector("#share-feedback"));
+});
