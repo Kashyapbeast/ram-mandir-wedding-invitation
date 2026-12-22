@@ -59,7 +59,7 @@ body[data-theme="ivory"] { --paper: #f7f0ea; --paper-light: #fffaf6; --ink: #492
 .temple-swatch { background: linear-gradient(135deg,#f6e4bc,#bc8242); }.marigold-swatch { background: linear-gradient(135deg,#f4df9b,#bf5f2c); }.ivory-swatch { background: linear-gradient(135deg,#fffaf6,#c98d9a); }
 
 .hero { position: relative; display: grid; min-height: min(100vh, 980px); place-items: start center; overflow: hidden; isolation: isolate; color: #783e2d; background: #f5e8d2; }
-.hero-art { position: absolute; z-index: -2; inset: 0; background-image: linear-gradient(180deg,rgba(253,241,213,.07),rgba(248,231,204,.04) 62%,rgba(66,39,25,.18)),url("assets/ram-mandir-temple.jpg"); background-position: center 57%; background-size: cover; }
+.hero-art { position: absolute; z-index: -2; inset: 0; background-image: linear-gradient(180deg,rgba(253,241,213,.07),rgba(248,231,204,.04) 62%,rgba(66,39,25,.18)),url("assets/ram-mandir-temple-optimized.jpg"); background-position: center 57%; background-size: cover; }
 .hero::after { position: absolute; z-index: -1; inset: 11px; border: 1px solid rgba(255,243,218,.6); content: ""; pointer-events: none; }
 .hero-copy { width: min(700px, 100%); padding: clamp(115px, 17vh, 178px) 20px 180px; text-align: center; }
 .hero-blessing { margin: 0 0 12px; color: #966638; font-family: var(--serif); font-size: 15px; }
@@ -111,7 +111,7 @@ body[data-theme="ivory"] { --paper: #f7f0ea; --paper-light: #fffaf6; --ink: #492
 .good-to-know a { display: inline-block; margin-top: 4px; color: #a65a48; font-family: var(--sans); font-size: 8px; font-weight: 700; letter-spacing: .1em; text-decoration: none; }
 
 .story-section { display: grid; grid-template-columns: minmax(210px, .8fr) 1fr; align-items: center; gap: 42px; padding-top: 77px; padding-bottom: 77px; background: #ead9c3; text-align: left; }
-.story-photo { min-height: 390px; border: 1px solid rgba(160,118,60,.7); background-image: linear-gradient(0deg,rgba(61,37,24,.1),transparent),url("assets/ram-mandir-temple.jpg"); background-position: center 82%; background-size: cover; box-shadow: inset 0 0 0 8px rgba(255,245,225,.45); }
+.story-photo { min-height: 390px; border: 1px solid rgba(160,118,60,.7); background-image: linear-gradient(0deg,rgba(61,37,24,.1),transparent),url("assets/ram-mandir-temple-optimized.jpg"); background-position: center 82%; background-size: cover; box-shadow: inset 0 0 0 8px rgba(255,245,225,.45); }
 .story-copy { max-width: 460px; }
 .story-copy h2 { margin: 0 0 17px; font-size: clamp(38px,5vw,55px); }
 .story-copy > p:not(.script-label) { color: #755b4e; font-size: 11px; line-height: 1.95; }
@@ -143,7 +143,7 @@ body[data-theme="ivory"] { --paper: #f7f0ea; --paper-light: #fffaf6; --ink: #492
 .gallery-section { background: #f8f0e5; }
 .gallery-section h2 { margin: 0 0 24px; }
 .gallery-frame { width: min(620px,100%); margin: 0 auto; padding: 12px; border: 1px solid rgba(171,126,65,.55); background: #fff9ef; box-shadow: 0 12px 36px rgba(91,58,38,.1); }
-.gallery-image { height: 350px; background-image: linear-gradient(0deg,rgba(62,38,25,.28),transparent 60%),url("assets/ram-mandir-temple.jpg"); background-position: center 75%; background-size: cover; transition: background-position .35s ease, filter .35s ease; }
+.gallery-image { height: 350px; background-image: linear-gradient(0deg,rgba(62,38,25,.28),transparent 60%),url("assets/ram-mandir-temple-optimized.jpg"); background-position: center 75%; background-size: cover; transition: background-position .35s ease, filter .35s ease; }
 .gallery-frame > p { margin: 13px 0 0; color: #77523e; font-family: var(--serif); font-size: 19px; font-style: italic; }
 .gallery-controls { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 0; color: #967960; font-size: 9px; }
 .gallery-controls button { width: 34px; height: 34px; border: 1px solid #d5bd98; border-radius: 50%; color: #7d4d3b; background: transparent; font-size: 17px; }
