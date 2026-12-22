@@ -273,3 +273,62 @@ body[data-theme="ivory"] { --paper: #f7f0ea; --paper-light: #fffaf6; --ink: #492
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
   .scroll-reveal { opacity: 1; transform: none; }
 }
+
+
+/* Refined sacred invitation treatment */
+:root {
+  --paper: #f4ead8;
+  --paper-light: #fff9ed;
+  --ink: #493025;
+  --muted: #806957;
+  --red: #8b4933;
+  --red-deep: #54271e;
+  --gold: #c69a54;
+}
+body { background: var(--paper); }
+.intro-gate {
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(184,133,69,.18), transparent 42%),
+    radial-gradient(ellipse at center, #754332 0%, #54271e 58%, #351812 100%);
+}
+.intro-gate::after {
+  position:absolute; inset:20px; border:1px solid rgba(230,197,137,.34);
+  outline:1px solid rgba(230,197,137,.14); outline-offset:7px; content:""; pointer-events:none;
+}
+.open-invitation { min-height:540px; }
+.intro-blessing { font-size:20px; letter-spacing:.08em; }
+.intro-kicker { color:#e7c991; letter-spacing:.42em; }
+.intro-names { font-size:clamp(52px,9vw,86px); line-height:.84; text-shadow:0 5px 25px rgba(0,0,0,.2); }
+.scroll-roll { margin:20px 0 16px; }
+.intro-date { font-size:17px; }
+.hero { background:#5b2c20; }
+.hero-art {
+  background-image: linear-gradient(180deg,rgba(42,20,13,.12),rgba(42,20,13,.2)),url("assets/ram-mandir-temple-optimized.jpg");
+  background-position:center 56%;
+}
+.hero::after {
+  position:absolute; inset:18px; border:1px solid rgba(243,215,166,.48);
+  content:""; pointer-events:none;
+}
+.hero-copy { text-shadow:0 2px 18px rgba(0,0,0,.25); }
+.hero-blessing { color:#f1d8aa; }
+.hero-kicker { color:#f0d9ae; }
+.hero h1 { text-shadow:0 4px 24px rgba(25,12,8,.22); }
+.invitation-letter { background:linear-gradient(180deg,#fff8eb,#f0e2cb); }
+.ganesha-mark { color:#a66d3e; }
+.family-section { background:#efe0c8; }
+.family-card { background:rgba(255,249,237,.72); border-color:rgba(166,117,58,.42); }
+.countdown-section { background:#55291f; }
+.good-to-know { border-color:rgba(219,184,126,.5); }
+.story-section { background:#f8f0e4; }
+.story-photo { filter:saturate(.82) sepia(.12); }
+.celebration-section { background:#ead8bc; }
+.event-card { border-color:rgba(210,170,106,.45); box-shadow:0 16px 42px rgba(45,24,15,.18); }
+.gallery-section { background:#f8f0e5; }
+.rsvp-section { background:#ecddc8; }
+.hashtag-section { background:#f6ebd9; }
+.thank-you-section { background:#fbf4e9; }
+@media(max-width:700px) {
+  .hero::after { inset:10px; }
+  .open-invitation { min-height:500px; }
+}
