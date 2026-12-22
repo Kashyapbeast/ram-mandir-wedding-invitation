@@ -190,8 +190,10 @@ function updateScrollMotion() {
   const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
   progressBar.style.width = `${Math.min(100, (scrollTop / maxScroll) * 100)}%`;
   const heroDistance = Math.min(scrollTop, hero.offsetHeight);
-  heroArt.style.setProperty("--hero-shift", `${heroDistance * 0.18}px`);
-  heroCopy.style.transform = `translate3d(0, ${heroDistance * 0.12}px, 0)`;
+  heroArt.style.setProperty("--temple-shift", `${-heroDistance * 0.24}px`);
+  const ramp = document.querySelector(".mandir-ramp");
+  if (ramp) ramp.style.setProperty("--ramp-shift", `${-heroDistance * 0.055}px`);
+  heroCopy.style.transform = `translate3d(0, ${heroDistance * 0.1}px, 0)`;
   heroCopy.style.opacity = String(Math.max(0, 1 - heroDistance / (hero.offsetHeight * 0.82)));
 }
 window.addEventListener("scroll", () => {
