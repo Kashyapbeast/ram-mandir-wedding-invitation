@@ -332,3 +332,112 @@ body { background: var(--paper); }
   .hero::after { inset:10px; }
   .open-invitation { min-height:500px; }
 }
+
+
+/* ── Ram Mandir: cinematic sacred details ───────────────────── */
+:root {
+  --paper: #f4ead8;
+  --paper-light: #fff9ed;
+  --ink: #493025;
+  --muted: #806957;
+  --red: #8b4933;
+  --red-deep: #54271e;
+  --gold: #c69a54;
+  --line: rgba(156,111,57,.42);
+}
+body { background:var(--paper); }
+.ambient-petals { position:fixed; inset:0; z-index:35; overflow:hidden; pointer-events:none; }
+.petal {
+  position:absolute; top:-12vh; width:10px; height:15px; border-radius:90% 10% 90% 10%;
+  background:linear-gradient(145deg,#f4c6a6,#c96d50); opacity:0;
+  filter:drop-shadow(0 2px 3px rgba(70,31,20,.15));
+  animation:petal-fall var(--fall-time,13s) linear var(--fall-delay,0s) infinite;
+}
+.petal:nth-child(3n) { background:linear-gradient(145deg,#f7df9e,#d9a94f); width:8px;height:12px; }
+.petal:nth-child(4n) { background:linear-gradient(145deg,#f4d7c5,#d98d75); }
+@keyframes petal-fall {
+  0% { transform:translate3d(0,-8vh,0) rotate(0deg); opacity:0; }
+  10% { opacity:.78; }
+  50% { transform:translate3d(var(--drift,55px),55vh,0) rotate(230deg); }
+  90% { opacity:.65; }
+  100% { transform:translate3d(calc(var(--drift,55px) * -1),112vh,0) rotate(520deg); opacity:0; }
+}
+.ornament-corner { position:fixed; z-index:36; top:12px; color:rgba(197,151,82,.55); font-family:var(--serif); font-size:42px; pointer-events:none; }
+.ornament-top-left { left:13px; transform:rotate(-35deg); }
+.ornament-top-right { right:13px; transform:scaleX(-1) rotate(-35deg); }
+.intro-gate { background:
+  radial-gradient(ellipse at 50% 38%,rgba(194,145,76,.2),transparent 44%),
+  linear-gradient(135deg,rgba(30,13,9,.2),transparent 45%),
+  radial-gradient(ellipse at center,#754332 0%,#54271e 58%,#351812 100%); }
+.intro-gate::before { opacity:.7; background:repeating-radial-gradient(ellipse at center,transparent 0,transparent 31px,rgba(238,205,150,.07) 32px,transparent 34px); }
+.intro-gate::after {
+  position:absolute; inset:19px; border:1px solid rgba(230,197,137,.34);
+  outline:1px solid rgba(230,197,137,.14); outline-offset:7px; content:""; pointer-events:none;
+}
+.open-invitation { min-height:570px; gap:15px; }
+.intro-blessing { color:#f0d7a8; font-size:20px; letter-spacing:.08em; }
+.intro-kicker { color:#e7c991; letter-spacing:.42em; }
+.intro-names { font-size:clamp(54px,9vw,88px); line-height:.84; text-shadow:0 5px 25px rgba(0,0,0,.2); }
+.scroll-roll { margin:17px 0 12px; }
+.intro-date { font-size:17px; }
+.intro-diyas { display:flex; align-items:end; justify-content:center; gap:36px; height:48px; margin-top:10px; }
+.intro-diyas i { position:relative; display:block; width:27px; height:11px; border-radius:3px 3px 15px 15px; background:linear-gradient(#e8c57f,#a86d38); box-shadow:0 3px 8px #2d130d; }
+.intro-diyas i::before { content:""; position:absolute; width:9px; height:17px; left:9px; bottom:8px; border-radius:90% 10% 90% 10%; transform:rotate(45deg); background:radial-gradient(ellipse at 35% 70%,#fff9bd 0 18%,#ffc65b 40%,#e76d30 75%,transparent 78%); filter:drop-shadow(0 0 7px #ffb34d); animation:flame-flicker 1.25s ease-in-out infinite alternate; }
+.intro-diyas i:nth-child(2)::before { animation-delay:-.5s; }
+.intro-diyas i:nth-child(3)::before { animation-delay:-.8s; }
+@keyframes flame-flicker { from { transform:rotate(39deg) scale(.92); opacity:.88; } to { transform:rotate(51deg) scale(1.08); opacity:1; } }
+.intro-hint { color:rgba(241,223,191,.82); }
+.hero { isolation:isolate; background:#54291f; }
+.hero-art {
+  background-image:linear-gradient(180deg,rgba(40,19,13,.08) 0%,rgba(40,19,13,.12) 48%,rgba(40,19,13,.58) 100%),url("assets/ram-mandir-temple-optimized.jpg");
+  background-position:center 56%; transform:scale(1.025);
+}
+.hero::before { content:""; position:absolute; z-index:1; inset:20px; border:1px solid rgba(245,218,170,.5); pointer-events:none; }
+.hero-copy { z-index:2; text-shadow:0 2px 18px rgba(0,0,0,.28); }
+.hero-blessing { color:#f3d8a5; }
+.hero-overline { margin:9px 0 0; color:#f3dfbd; font-size:8px; letter-spacing:.24em; }
+.hero-kicker { color:#f0d9ae; }
+.hero h1 { text-shadow:0 4px 24px rgba(25,12,8,.22); }
+.scroll-cue { z-index:3; }
+.invitation-letter { position:relative; overflow:hidden; background:linear-gradient(180deg,#fff8eb,#f0e2cb); }
+.invitation-letter::before,.invitation-letter::after {
+  position:absolute; width:170px; height:170px; border:1px solid rgba(178,132,68,.18); border-radius:50%;
+  content:""; pointer-events:none;
+}
+.invitation-letter::before { top:-100px; left:-100px; box-shadow:0 0 0 10px rgba(178,132,68,.035),0 0 0 20px rgba(178,132,68,.025); }
+.invitation-letter::after { right:-100px; bottom:-100px; box-shadow:0 0 0 10px rgba(178,132,68,.035),0 0 0 20px rgba(178,132,68,.025); }
+.section-ornament { margin:0 auto 20px; color:#b17d43; font-family:var(--serif); font-size:23px; letter-spacing:.3em; text-align:center; }
+.ganesha-mark { color:#a66d3e; }
+.mantra-verse { color:#81513a; }
+.family-section { background:linear-gradient(145deg,#f1e2ca,#e9d5b8); }
+.family-card { background:rgba(255,249,237,.72); border-color:rgba(166,117,58,.42); box-shadow:0 10px 30px rgba(92,58,31,.06); }
+.countdown-section { position:relative; overflow:hidden; background:radial-gradient(ellipse at 50% 0%,#754333,#55291f 68%); }
+.countdown-section::before { content:""; position:absolute; inset:15px; border:1px solid rgba(220,181,119,.19); pointer-events:none; }
+.diya-divider { display:flex; justify-content:center; gap:25px; margin:0 auto 28px; }
+.diya-divider span,.closing-diya span { position:relative; display:block; width:24px; height:10px; border-radius:3px 3px 14px 14px; background:linear-gradient(#f2d18b,#a86d38); box-shadow:0 3px 12px rgba(0,0,0,.25); }
+.diya-divider span::before,.closing-diya span::before { content:""; position:absolute; left:8px; bottom:7px; width:8px; height:15px; border-radius:90% 10% 90% 10%; transform:rotate(45deg); background:radial-gradient(ellipse at 35% 70%,#fff9bd 0 18%,#ffc65b 40%,#e76d30 75%,transparent 78%); filter:drop-shadow(0 0 7px #ffb34d); animation:flame-flicker 1.3s ease-in-out infinite alternate; }
+.good-to-know { border-color:rgba(219,184,126,.5); background:rgba(255,248,232,.07); }
+.story-section { background:#f8f0e4; }
+.story-photo { filter:saturate(.82) sepia(.12); box-shadow:12px 12px 0 rgba(192,151,91,.16); }
+.celebration-section { background:linear-gradient(180deg,#efe0c7,#e8d4b6); }
+.event-card { border-color:rgba(210,170,106,.45); box-shadow:0 16px 42px rgba(45,24,15,.18); }
+.event-card::before { color:#d8b57b; }
+.gallery-section { background:#f8f0e5; }
+.gallery-frame { box-shadow:0 16px 44px rgba(91,58,38,.13); }
+.rsvp-section { background:#ecddc8; }
+.rsvp-form { box-shadow:0 14px 36px rgba(91,58,38,.08); }
+.hashtag-section { background:#f6ebd9; }
+.thank-you-section { background:linear-gradient(180deg,#fbf4e9,#f0e2ce); }
+.closing-diya { display:flex; justify-content:center; margin:0 auto 22px; }
+.closing-diya span { width:32px; height:13px; }
+.invite-footer { border-top:1px solid rgba(164,119,66,.2); }
+.scroll-reveal { will-change:opacity,transform; }
+@media(max-width:700px) {
+  .hero::before { inset:10px; }
+  .open-invitation { min-height:520px; }
+  .ornament-corner { top:7px; font-size:30px; }
+  .ornament-top-left { left:7px; }.ornament-top-right { right:7px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .petal,.intro-diyas i::before,.diya-divider span::before,.closing-diya span::before { animation:none!important; }
+}
