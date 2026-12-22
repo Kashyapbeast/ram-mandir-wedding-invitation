@@ -194,3 +194,21 @@ window.addEventListener("scroll", () => {
   scrollFrame = window.requestAnimationFrame(updateScrollMotion);
 }, { passive: true });
 updateScrollMotion();
+
+
+// A light drift of marigold and rose petals, kept subtle and motion-safe.
+(() => {
+  const layer = document.querySelector("#ambient-petals");
+  if (!layer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const count = window.matchMedia("(max-width: 700px)").matches ? 10 : 18;
+  for (let i = 0; i < count; i += 1) {
+    const petal = document.createElement("span");
+    petal.className = "petal";
+    petal.style.left = `${(i * 37 + 7) % 100}%`;
+    petal.style.setProperty("--fall-time", `${11 + (i % 7) * 1.8}s`);
+    petal.style.setProperty("--fall-delay", `${-((i * 2.7) % 19)}s`);
+    petal.style.setProperty("--drift", `${((i * 19) % 100) - 50}px`);
+    petal.style.opacity = String(0.45 + (i % 4) * 0.1);
+    layer.append(petal);
+  }
+})();
