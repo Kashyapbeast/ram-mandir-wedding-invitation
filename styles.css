@@ -43,8 +43,26 @@ body[data-theme="ivory"] { --paper: #f7f0ea; --paper-light: #fffaf6; --ink: #492
 .intro-hint { margin-top: 12px; color: rgba(241,223,191,.76); font-size: 8px; letter-spacing: .28em; }
 .intro-hint span { display: block; margin-top: 7px; font-size: 16px; }
 .opened .intro-gate { visibility: hidden; opacity: 0; pointer-events: none; }
+.open-invitation, .intro-names, .scroll-paper, .scroll-seal { transition: transform .8s cubic-bezier(.2,.75,.25,1), opacity .55s ease; }
+.opened .open-invitation { transform: translateY(-7vh) scale(1.025); }
+.opened .intro-names { opacity: 0; transform: translateY(-14px); }
+.opened .scroll-paper { opacity: 0; transform: scaleX(1.42) scaleY(.12); }
+.opened .scroll-seal { opacity: 0; transform: translateY(-24px) scale(.62); }
 .invitation-page { visibility: hidden; opacity: 0; pointer-events: none; transition: opacity .7s ease .15s; }
 .opened .invitation-page { visibility: visible; opacity: 1; pointer-events: auto; }
+
+.scroll-progress { position: fixed; z-index: 45; top: 0; left: 0; width: 100%; height: 3px; pointer-events: none; }
+.scroll-progress span { display: block; width: 0; height: 100%; background: linear-gradient(90deg,#e9bd70,#fff1c9,#c96f4f); box-shadow: 0 0 10px rgba(241,196,113,.7); transform-origin: left center; }
+.scroll-reveal { opacity: 0; transform: translate3d(0,34px,0); transition: opacity .8s cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms), transform .8s cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms); }
+.scroll-reveal.is-visible { opacity: 1; transform: translate3d(0,0,0); }
+.invitation-letter.scroll-reveal { transform: perspective(900px) rotateX(-5deg) translate3d(0,42px,0); transform-origin: top center; }
+.invitation-letter.scroll-reveal.is-visible { transform: perspective(900px) rotateX(0) translate3d(0,0,0); }
+.event-card.scroll-reveal { transform: translate3d(0,42px,0) rotate(-1deg); }
+.event-card.scroll-reveal.is-visible { transform: translate3d(0,0,0) rotate(0); }
+.family-card.scroll-reveal:nth-child(2) { --reveal-delay: 130ms; }
+.story-photo { will-change: background-position; }
+.scroll-cue { animation: invite-bounce 2.1s ease-in-out infinite; }
+@keyframes invite-bounce { 0%,100% { transform: translate(-50%,0); } 50% { transform: translate(-50%,-6px); } }
 
 .invite-toolbar { position: fixed; z-index: 30; top: 14px; left: 16px; right: 16px; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
 .toolbar-left, .toolbar-actions { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
@@ -60,6 +78,7 @@ body[data-theme="ivory"] { --paper: #f7f0ea; --paper-light: #fffaf6; --ink: #492
 
 .hero { position: relative; display: grid; min-height: min(100vh, 980px); place-items: start center; overflow: hidden; isolation: isolate; color: #783e2d; background: #f5e8d2; }
 .hero-art { position: absolute; z-index: -2; inset: 0; background-image: linear-gradient(180deg,rgba(253,241,213,.07),rgba(248,231,204,.04) 62%,rgba(66,39,25,.18)),url("assets/ram-mandir-temple-optimized.jpg"); background-position: center 57%; background-size: cover; }
+.hero-art { transform: translate3d(0,var(--hero-shift,0px),0) scale(1.1); will-change: transform; }
 .hero::after { position: absolute; z-index: -1; inset: 11px; border: 1px solid rgba(255,243,218,.6); content: ""; pointer-events: none; }
 .hero-copy { width: min(700px, 100%); padding: clamp(115px, 17vh, 178px) 20px 180px; text-align: center; }
 .hero-blessing { margin: 0 0 12px; color: #966638; font-family: var(--serif); font-size: 15px; }
@@ -251,5 +270,6 @@ body[data-theme="ivory"] { --paper: #f7f0ea; --paper-light: #fffaf6; --ink: #492
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  .scroll-reveal { opacity: 1; transform: none; }
 }
