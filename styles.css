@@ -27,3 +27,25 @@ section:not(.hero):not(.intro-gate){position:relative}.script-label{margin:0 0 1
 
 /* Use editorial wedding photography to break up the repeated temple backdrop. */
 .story-photo{background-image:linear-gradient(180deg,#3e21101a,#3e211033),url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85');background-position:center;background-size:cover}
+
+/* The temple approach: the mandir recedes while a carved wedding path leads toward the couple. */
+.hero{overflow:hidden;min-height:min(900px,calc(100svh - 50px));}
+.hero-art{will-change:transform;transform:translate3d(0,var(--temple-shift,0px),0) scale(1.08);background-position:center 46%;}
+.mandir-ramp{position:absolute;z-index:1;left:0;right:0;bottom:-1px;height:76%;pointer-events:none;transform:translate3d(0,var(--ramp-shift,0px),0);will-change:transform;}
+.mandir-ramp:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,#2a160d18 18%,#2a160d30 100%);mix-blend-mode:multiply;}
+.mandir-ramp svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 -8px 20px #2c160d35);}
+.hero-copy{position:relative;z-index:3;align-self:start;padding-top:clamp(55px,9vh,100px);padding-bottom:0;}
+.hero-copy h1{font-size:clamp(64px,10vw,118px);margin:12px 0 16px;}
+.hero-copy .hero-blessing{margin-bottom:12px;}
+.hero-copy .hero-date{font-size:19px;}
+.scroll-cue{z-index:4;text-shadow:0 2px 8px #32190e;}
+@media(max-width:760px){
+ .hero{min-height:calc(100svh - 48px);}
+ .hero-art{background-position:52% center;}
+ .mandir-ramp{height:63%;left:-24%;right:-24%;width:148%;}
+ .hero-copy{padding-top:clamp(45px,8vh,76px);}
+ .hero-copy h1{font-size:clamp(58px,14vw,88px);}
+ .hero-copy .hero-blessing{font-size:19px;}
+ .hero-copy .hero-date{font-size:16px;}
+}
+@media(prefers-reduced-motion:reduce){.hero-art,.mandir-ramp{transform:none!important}}
