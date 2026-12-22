@@ -1,6 +1,6 @@
 # Raghav & Siya — Ram Mandir Wedding Invitation
 
-A full-screen, mobile-first wedding invitation inspired by the Ram Mandir demo linked by the user. It opens from a sealed scroll into an illustrated temple scene and continues through the family invitation, blessings, countdown, wedding functions, photo gallery, RSVP preview, hashtag, and thank-you note.
+A full-screen, mobile-first wedding invitation inspired by the Ram Mandir demo linked by the user. It opens from a sealed scroll into an illustrated temple scene and continues through the family invitation, blessings, countdown, wedding functions, photo gallery, RSVP preview, hashtag, and thank-you note. Scroll-linked temple parallax, a progress line, and staggered section reveals add movement as guests browse.
 
 ## Run locally
 
