@@ -133,6 +133,7 @@ gallerySlides.forEach((slide, index) => {
 });
 document.querySelector("#gallery-prev").addEventListener("click", () => showGallerySlide(galleryIndex - 1));
 document.querySelector("#gallery-next").addEventListener("click", () => showGallerySlide(galleryIndex + 1));
+showGallerySlide(0);
 
 document.querySelector("#rsvp-form").addEventListener("submit", (event) => {
   event.preventDefault();
