@@ -153,3 +153,44 @@ document.querySelector("#copy-hashtag").addEventListener("click", () => {
 document.querySelector("#share-button").addEventListener("click", () => {
   copyText(window.location.href, document.querySelector("#share-feedback"));
 });
+
+const hero = document.querySelector("#welcome");
+const heroArt = document.querySelector(".hero-art");
+const heroCopy = document.querySelector(".hero-copy");
+const progressBar = document.querySelector("#scroll-progress-bar");
+const revealTargets = document.querySelectorAll(".invitation-page > section:not(.hero), .family-card, .good-to-know, .event-card, .gallery-frame, .rsvp-form, .special-names span");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (reduceMotion || !("IntersectionObserver" in window)) {
+  revealTargets.forEach((target) => target.classList.add("scroll-reveal", "is-visible"));
+} else {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.13, rootMargin: "0px 0px -7% 0px" });
+  revealTargets.forEach((target, index) => {
+    target.classList.add("scroll-reveal");
+    target.style.setProperty("--reveal-delay", `${Math.min(index % 4, 3) * 90}ms`);
+    revealObserver.observe(target);
+  });
+}
+
+let scrollFrame = 0;
+function updateScrollMotion() {
+  scrollFrame = 0;
+  const scrollTop = Math.max(0, window.scrollY);
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  progressBar.style.width = `${Math.min(100, (scrollTop / maxScroll) * 100)}%`;
+  const heroDistance = Math.min(scrollTop, hero.offsetHeight);
+  heroArt.style.setProperty("--hero-shift", `${heroDistance * 0.18}px`);
+  heroCopy.style.transform = `translate3d(0, ${heroDistance * 0.12}px, 0)`;
+  heroCopy.style.opacity = String(Math.max(0, 1 - heroDistance / (hero.offsetHeight * 0.82)));
+}
+window.addEventListener("scroll", () => {
+  if (scrollFrame) return;
+  scrollFrame = window.requestAnimationFrame(updateScrollMotion);
+}, { passive: true });
+updateScrollMotion();
