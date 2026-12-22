@@ -15,7 +15,7 @@ Open `index.html` in a browser. This is a static project with no build step or p
 
 ## Customize
 
-Edit the sample names, family details, date, event times, and venues in `index.html`. Update the countdown date in `app.js`. The original temple artwork is in `assets/ram-mandir-temple.jpg`.
+Edit the sample names, family details, date, event times, and venues in `index.html`. Update the countdown date in `app.js`. The original temple artwork is in `assets/ram-mandir-temple-optimized.jpg`.
 
 ## Artwork and copy
 
